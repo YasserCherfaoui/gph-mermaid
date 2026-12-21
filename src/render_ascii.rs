@@ -9,10 +9,16 @@ pub fn render_ascii(diagram: &Diagram) -> String {
                 (FlowDir::Horizontal, EdgeStyle::Dashed) => "-.->",
                 (FlowDir::Horizontal, EdgeStyle::Thick) => "==>",
                 (FlowDir::Horizontal, EdgeStyle::Undirected) => "---",
+                (FlowDir::Horizontal, EdgeStyle::Bidirectional) => "<-->",
+                (FlowDir::Horizontal, EdgeStyle::CircleEnd) => "--o",
+                (FlowDir::Horizontal, EdgeStyle::CrossEnd) => "--x",
                 (FlowDir::Horizontal, EdgeStyle::Solid) => "-->",
                 (FlowDir::Vertical, EdgeStyle::Dashed) => "⇣",
                 (FlowDir::Vertical, EdgeStyle::Thick) => "⇓",
                 (FlowDir::Vertical, EdgeStyle::Undirected) => "│",
+                (FlowDir::Vertical, EdgeStyle::Bidirectional) => "↕",
+                (FlowDir::Vertical, EdgeStyle::CircleEnd) => "○",
+                (FlowDir::Vertical, EdgeStyle::CrossEnd) => "×",
                 (FlowDir::Vertical, EdgeStyle::Solid) => "↓",
             };
             for e in &fc.edges {
@@ -59,5 +65,50 @@ pub fn render_ascii(diagram: &Diagram) -> String {
             }
             out.join("\n")
         }
+        Diagram::Class(cls) => cls
+            .relations
+            .iter()
+            .map(|r| match &r.label {
+                Some(l) => format!("{} {} {} : {l}", r.from, r.arrow, r.to),
+                None => format!("{} {} {}", r.from, r.arrow, r.to),
+            })
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::Er(er) => er
+            .relations
+            .iter()
+            .map(|r| format!("{} {} {} : {}", r.from, r.cardinality, r.to, r.label))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::Gantt(g) => g
+            .tasks
+            .iter()
+            .map(|t| format!("{:<16} [{}] ({}d)", t.label, t.section, t.duration))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::GitGraph(gg) => gg
+            .commits
+            .iter()
+            .map(|c| format!("* {} ({})", c.id, c.branch))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::Mindmap(mm) => mm
+            .nodes
+            .iter()
+            .map(|n| format!("{}- {}", "  ".repeat(n.depth), n.label))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::Timeline(tl) => tl
+            .entries
+            .iter()
+            .map(|e| format!("{}: {}", e.period, e.events.join(", ")))
+            .collect::<Vec<_>>()
+            .join("\n"),
+        Diagram::Journey(j) => j
+            .tasks
+            .iter()
+            .map(|t| format!("{} ({}/5)", t.label, t.score))
+            .collect::<Vec<_>>()
+            .join("\n"),
     }
 }

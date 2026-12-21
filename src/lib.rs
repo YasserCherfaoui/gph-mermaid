@@ -7,10 +7,13 @@ pub mod render_ascii;
 pub mod render_svg;
 
 pub use ast::{
-    Diagram, EdgeStyle, FlowDir, FlowEdge, FlowNode, Flowchart, NodeShape, PieChart, PieSlice,
-    SequenceDiagram, SequenceMessage, SequenceParticipant, StateDiagram, StateTransition,
+    ClassDef, ClassDiagram, ClassRelation, Diagram, EdgeStyle, ErDiagram, ErEntity, ErRelation,
+    FlowDir, FlowEdge, FlowNode, Flowchart, GanttChart, GanttTask, GitCommit, GitGraph, Journey,
+    JourneyTask, Mindmap, MindmapNode, NodeShape, PieChart, PieSlice, SequenceArrow,
+    SequenceDiagram, SequenceItem, SequenceMessage, SequenceNote, SequenceParticipant,
+    StateDiagram, StateTransition, SubgraphDef, Timeline, TimelineEntry,
 };
-pub use layout::{layout_flowchart, FlowchartLayout, PositionedEdge, PositionedNode};
+pub use layout::{layout_flowchart, FlowchartLayout, PositionedEdge, PositionedNode, SubgraphBox};
 pub use parser::parse;
 pub use render_ascii::render_ascii;
-pub use render_svg::render_svg;
+pub use render_svg::{render_svg, render_svg_themed, SvgTheme};
